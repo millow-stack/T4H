@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8ff">
+<title>InnovateX — Attendee ID Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#101b43;--blue:#0878e8;--purple:#8a16dc;--pink:#e20aa4;--muted:#66708d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 12% 8%,#e6efff 0,transparent 30%),radial-gradient(circle at 90% 90%,#f0e4ff 0,transparent 32%),#f7f8fc;color:var(--navy);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:34px 22px 52px}
+header{text-align:center;margin-bottom:26px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.22em;color:#6b35d8;text-transform:uppercase}
+h1{margin:8px 0 6px;font-size:clamp(30px,5vw,46px);letter-spacing:-.055em}
+h1 span{background:linear-gradient(100deg,#0878e8,#9b16dc 72%,#e20aa4);background-clip:text;-webkit-background-clip:text;color:transparent}
+.sub{margin:0;color:var(--muted);font-size:15px}
+.layout{display:grid;grid-template-columns:minmax(280px,390px) minmax(300px,1fr);gap:30px;align-items:start}
+.panel{background:#fff;border:1px solid #e5e8f4;border-radius:22px;padding:24px;box-shadow:0 16px 50px #1b2b5b12}
+.panel h2{margin:0 0 5px;font-size:19px}
+.help{margin:0 0 22px;color:var(--muted);font-size:13px;line-height:1.5}
+label{display:block;font-size:13px;font-weight:750;margin:17px 0 8px}
+input[type=text],input[type=email]{width:100%;height:48px;border:1px solid #d9deed;border-radius:12px;padding:0 14px;font:inherit;color:var(--navy);outline:none;transition:.2s}
+input[type=text]:focus,input[type=email]:focus{border-color:#477cf0;box-shadow:0 0 0 3px #477cf01c}
+.upload{display:flex;align-items:center;gap:13px;border:1.5px dashed #b8c4e4;background:#f8faff;border-radius:14px;padding:14px;cursor:pointer}
+.upload:hover{border-color:#6d52e8;background:#f8f6ff}
+.upload-icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#0878e8,#a416dc);color:white;display:grid;place-items:center;font-size:22px;flex:none}
+.upload strong{display:block;font-size:13px}
+.upload small{display:block;color:var(--muted);margin-top:3px;font-size:11px}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.file-name{font-size:11px;color:#6a7290;margin-top:8px;overflow-wrap:anywhere}
+.status{display:none;margin-top:12px;padding:11px 14px;border-radius:12px;font-size:13px;font-weight:700;line-height:1.4}
+.status.error{display:block;background:#fff1f3;color:#c2193b;border:1px solid #ffccd5}
+input.invalid{border-color:#e0405e!important;box-shadow:0 0 0 3px #e0405e1c!important}
+.hint{font-size:11px;color:#78819a;line-height:1.45;margin:10px 0 0}
+.actions{display:flex;gap:10px;margin-top:23px}
+button{border:0;border-radius:12px;padding:14px 17px;font:inherit;font-weight:800;cursor:pointer;transition:transform .15s,filter .15s}
+button:active{transform:scale(.98)}
+.primary{flex:1;color:#fff;background:linear-gradient(100deg,#0878e8,#7819dc 70%,#c10bb5);box-shadow:0 8px 18px #6e31d633}
+.secondary{background:#f0f2fa;color:#27345c}
+.preview-panel{padding:20px}
+.preview-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 14px}
+.preview-head h2{margin:0;font-size:17px}
+.pill{font-size:11px;font-weight:800;letter-spacing:.08em;color:#5e37c9;background:#f1ebff;padding:7px 10px;border-radius:99px}
+.canvas-wrap{display:flex;justify-content:center;background:linear-gradient(135deg,#f4f7ff,#f8f2ff);border-radius:17px;padding:16px;overflow:hidden}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+figure{margin:0;min-width:0}
+figcaption{text-align:center;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5e37c9;margin-top:9px}
+canvas{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 12px 30px #101b4320;background:#f7f8fc}
+.note{text-align:center;color:#7a829b;font-size:11px;margin:12px 0 0}
+footer{text-align:center;color:#8b91a6;font-size:11px;margin-top:24px}
+@media(max-width:780px){.wrap{padding:24px 14px 36px}.layout{grid-template-columns:1fr;gap:18px}.panel{padding:19px}.preview-panel{order:2}.canvas-wrap{padding:10px}}
+@media(max-width:440px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+  <div class="eyebrow">Tech4Hack presents</div>
+  <h1>Innovate<span>X</span></h1>
+  <p class="sub">Create your attendee ID card</p>
+</header>
+<section class="layout">
+  <div class="panel">
+    <h2>Your attendee details</h2>
+    <p class="help">Add your name, registered email and a clear photo. Your personalised InnovateX ID card will appear alongside.</p>
+    <label for="fullName">Full name</label>
+    <input id="fullName" type="text" maxlength="32" placeholder="Enter your full name" autocomplete="name">
+    <label for="email">Email address</label>
+    <input id="email" type="email" placeholder="Enter your registered email" autocomplete="email" inputmode="email">
+    <div class="status" id="emailStatus" role="alert" aria-live="polite"></div>
+    <label>Your photograph</label>
+    <label class="upload" for="photoInput">
+      <span class="upload-icon">＋</span>
+      <span><strong>Choose a photo</strong><small>JPG or PNG · Portrait photos work best</small></span>
+    </label>
+    <input id="photoInput" type="file" accept="image/png,image/jpeg,image/webp">
+    <div class="file-name" id="fileName">No photo selected</div>
+    <p class="hint">Use a front-facing photo with your face clearly visible. It is cropped to fit the frame, and your photo is used only to create this card.</p>
+    <div class="actions">
+      <button class="primary" id="downloadBtn" type="button">Download Both ID Cards ↓</button>
+      <button class="secondary" id="resetBtn" type="button" aria-label="Reset form">Reset</button>
+    </div>
+  </div>
+  <div class="panel preview-panel">
+    <div class="preview-head"><h2>Card preview</h2><span class="pill">ATTENDEE</span></div>
+    <div class="canvas-wrap">
+      <div class="cards">
+        <figure><canvas id="cardLight" aria-label="InnovateX attendee ID card, light theme"></canvas><figcaption>Light theme</figcaption></figure>
+        <figure><canvas id="cardDark" aria-label="InnovateX attendee ID card, dark theme"></canvas><figcaption>Dark theme</figcaption></figure>
+      </div>
+    </div>
+    <p class="note">Both themes are saved together as two PNG images.</p>
+  </div>
+</section>
+<footer>InnovateX · Tech4Hack · 14 November 2026 · Noida</footer>
+</main>
+<script>
+/* Base templates (1086 × 1448) are loaded from base_light.jpg and base_dark.jpg, kept next to this file.
+   Serve the page over http(s) (not file://) so the canvas can export PNGs. */
+const THEMES=[
+  {id:'light',label:'Light',canvas:document.getElementById('cardLight'),src:'base_light.jpg',
+   first:'#0d1538',grad:['#0a7be8','#4a4fe6','#8a22e0']},
+  {id:'dark',label:'Dark',canvas:document.getElementById('cardDark'),src:'base_dark.jpg',
+   first:'#ffffff',grad:['#3db8ff','#8a6bff','#d24dff']}
+];
+
+const nameInput=document.getElementById('fullName'),photoInput=document.getElementById('photoInput');
+const emailInput=document.getElementById('email'),emailStatus=document.getElementById('emailStatus');
+const fileName=document.getElementById('fileName'),downloadBtn=document.getElementById('downloadBtn');
+
+/* All layout numbers are in template pixels (1086 × 1448); the canvases render 1:1 so exports are full resolution. */
+const TW=1086,TH=1448;
+THEMES.forEach(t=>{t.canvas.width=TW;t.canvas.height=TH;t.ctx=t.canvas.getContext('2d')});
+
+const PHOTO={x:298,y:392,w:491,h:445,r:46,focusY:.32};      // rounded frame in the templates (covers the placeholder)
+const NAME={cx:543,cy:978,maxW:690,maxSize:100,minSize:36}; // area between the ATTENDEE ribbon and the underline
+const FONT='"Montserrat","Poppins","Segoe UI","Arial Black",Arial,sans-serif';
+
+/* Only these email addresses can be issued an ID card. Add or remove entries here (comparison is case-insensitive). */
+const SHORTLISTED_EMAILS=[
+  'attendee1@example.com',
+  'attendee2@example.com',
+  'attendee3@example.com'
+];
+const shortlistedSet=new Set(SHORTLISTED_EMAILS.map(e=>e.trim().toLowerCase()));
+const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function showEmailError(msg){emailStatus.textContent=msg;emailStatus.className='status error';emailInput.classList.add('invalid')}
+function clearEmailError(){emailStatus.textContent='';emailStatus.className='status';emailInput.classList.remove('invalid')}
+
+let portrait=null;
+
+function rrPath(ctx,x,y,w,h,r){
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+
+/* First name(s) → theme colour. Last word (surname) → gradient. A single word stays in the first-name colour. */
+function splitName(raw){
+  const parts=raw.trim().replace(/\s+/g,' ').toUpperCase().split(' ').filter(Boolean);
+  if(!parts.length)return{first:'YOUR',last:'NAME'};
+  if(parts.length===1)return{first:parts[0],last:''};
+  return{first:parts.slice(0,-1).join(' '),last:parts[parts.length-1]};
+}
+
+function drawName(t){
+  const ctx=t.ctx,{first,last}=splitName(nameInput.value);
+  let size=NAME.maxSize,gapW,w1,w2;
+  const measure=()=>{ctx.font=`900 ${size}px ${FONT}`;w1=ctx.measureText(first).width;w2=last?ctx.measureText(last).width:0;gapW=last?size*.27:0;return w1+gapW+w2};
+  while(size>NAME.minSize&&measure()>NAME.maxW)size-=1;
+  const total=measure();
+  const asc=ctx.measureText(first||last).actualBoundingBoxAscent||size*.72;
+  const baseline=NAME.cy+asc/2,startX=NAME.cx-total/2;
+  ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  ctx.fillStyle=t.first;ctx.fillText(first,startX,baseline);
+  if(last){
+    const x2=startX+w1+gapW,g=ctx.createLinearGradient(x2,0,x2+w2,0);
+    g.addColorStop(0,t.grad[0]);g.addColorStop(.55,t.grad[1]);g.addColorStop(1,t.grad[2]);
+    ctx.fillStyle=g;ctx.fillText(last,x2,baseline);
+  }
+}
+
+/* The template already shows the "YOUR PHOTO" placeholder, so only draw once a photo is chosen. */
+function drawPhoto(t){
+  if(!portrait)return;
+  const ctx=t.ctx,{x,y,w,h,r}=PHOTO;
+  ctx.save();rrPath(ctx,x,y,w,h,r);ctx.clip();
+  const s=Math.max(w/portrait.width,h/portrait.height),sw=w/s,sh=h/s;
+  const sx=(portrait.width-sw)/2,sy=(portrait.height-sh)*PHOTO.focusY;   // bias upward so faces aren't cut off
+  ctx.drawImage(portrait,sx,sy,sw,sh,x,y,w,h);
+  ctx.restore();
+}
+
+function drawTheme(t){
+  const ctx=t.ctx;
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,TW,TH);
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  if(!t.img){ctx.fillStyle=t.id==='dark'?'#0b0b2e':'#f7f8fc';ctx.fillRect(0,0,TW,TH);return}
+  ctx.drawImage(t.img,0,0,TW,TH);   // template as background
+  drawPhoto(t);
+  drawName(t);
+}
+function draw(){THEMES.forEach(drawTheme)}
+
+nameInput.addEventListener('input',draw);
+emailInput.addEventListener('input',clearEmailError);
+photoInput.addEventListener('change',()=>{
+  const f=photoInput.files&&photoInput.files[0];if(!f)return;
+  if(!/^image\/(png|jpeg|webp)$/.test(f.type)){alert('Please choose a JPG, PNG or WebP image.');photoInput.value='';return}
+  const reader=new FileReader();
+  reader.onload=()=>{const img=new Image();img.onload=()=>{portrait=img;fileName.textContent=f.name;draw()};img.src=reader.result};
+  reader.readAsDataURL(f);
+});
+
+downloadBtn.addEventListener('click',()=>{
+  const entered=nameInput.value.trim();if(!entered){nameInput.focus();alert('Please enter your name before downloading your ID cards.');return}
+  const email=emailInput.value.trim().toLowerCase();
+  if(!email){showEmailError('Please enter your email address.');emailInput.focus();return}
+  if(!EMAIL_RE.test(email)){showEmailError('Please enter a valid email address.');emailInput.focus();return}
+  if(!shortlistedSet.has(email)){showEmailError('Not Shortlisted');emailInput.focus();return}
+  clearEmailError();
+  if(!portrait){photoInput.click();alert('Please add your photograph before downloading your ID cards.');return}
+  const slug=entered.replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'');
+  /* Save both themes. Downloads are staggered so browsers don't drop the second one. */
+  THEMES.forEach((t,i)=>setTimeout(()=>{
+    const link=document.createElement('a');
+    link.download=`InnovateX-${slug}-ID-Card-${t.label}.png`;
+    try{link.href=t.canvas.toDataURL('image/png')}catch(e){alert('Could not export the card. Please open this page from a web server (http/https) instead of directly from disk.');return}
+    document.body.appendChild(link);link.click();link.remove();
+  },i*500));
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{nameInput.value='';emailInput.value='';clearEmailError();photoInput.value='';portrait=null;fileName.textContent='No photo selected';draw()});
+
+/* Load both templates + font, then render. */
+THEMES.forEach(t=>{t.img=new Image();t.ready=new Promise((res,rej)=>{t.img.onload=res;t.img.onerror=rej});t.img.src=t.src});
+const fontReady=(document.fonts&&document.fonts.load)
+  ?Promise.race([document.fonts.load(`900 40px "Montserrat"`),new Promise(r=>setTimeout(r,2500))]).catch(()=>{})
+  :Promise.resolve();
+draw();
+Promise.all([...THEMES.map(t=>t.ready),fontReady]).then(draw).catch(()=>{alert('Could not load base_light.jpg / base_dark.jpg. Keep them in the same folder as index.html.')});
+</script>
+</body>
+</html>
